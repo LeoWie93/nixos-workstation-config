@@ -15,35 +15,48 @@
   ];
 
   boot.initrd.availableKernelModules = [
+    "nvme"
     "xhci_pci"
     "thunderbolt"
-    "nvme"
     "usb_storage"
+    "usbhid"
     "sd_mod"
   ];
   boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-intel" ];
+  boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/56b7e3e9-232d-404b-8f81-b7d6f01e53ee";
+    device = "/dev/disk/by-uuid/9f478258-b0d7-4619-a8ea-9760beea317e";
     fsType = "btrfs";
+    options = [
+      "compress=zstd"
+      "noatime"
+    ];
   };
 
   fileSystems."/home" = {
-    device = "/dev/disk/by-uuid/56b7e3e9-232d-404b-8f81-b7d6f01e53ee";
+    device = "/dev/disk/by-uuid/9f478258-b0d7-4619-a8ea-9760beea317e";
     fsType = "btrfs";
-    options = [ "subvol=home" ];
+    options = [
+      "subvol=home"
+      "compress=zstd"
+      "noatime"
+    ];
   };
 
   fileSystems."/nix" = {
-    device = "/dev/disk/by-uuid/56b7e3e9-232d-404b-8f81-b7d6f01e53ee";
+    device = "/dev/disk/by-uuid/9f478258-b0d7-4619-a8ea-9760beea317e";
     fsType = "btrfs";
-    options = [ "subvol=nix" ];
+    options = [
+      "subvol=nix"
+      "compress=zstd"
+      "noatime"
+    ];
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/A281-E85D";
+    device = "/dev/disk/by-uuid/5B64-DF39";
     fsType = "vfat";
     options = [
       "fmask=0077"
@@ -52,9 +65,9 @@
   };
 
   swapDevices = [
-    { device = "/dev/disk/by-uuid/9ce47e41-8c42-4628-b993-aa2c543b56b8"; }
+    { device = "/dev/disk/by-uuid/4922f3ce-818a-437f-9762-81fc2b410bd8"; }
   ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }
