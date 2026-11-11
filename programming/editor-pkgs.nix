@@ -15,5 +15,6 @@
     luarocks
     luaPackages.tree-sitter-cli
     nixfmt
+    yaml-language-server
   ];
 }

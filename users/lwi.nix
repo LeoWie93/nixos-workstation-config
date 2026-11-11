@@ -1,6 +1,7 @@
 {
   pkgs,
   zen-browser,
+  primaryUser,
   ...
 }:
 {
@@ -10,22 +11,20 @@
     syntaxHighlighting.enable = true;
   };
 
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
   programs.direnv.enable = true;
-
-  boot.supportedFilesystems = [ "nfs" ];
-
-  # NetBird's UI creates a generic autostart entry for lwi; remove it on boot.
-  systemd.tmpfiles.rules = [
-    "r /home/lwi/.config/autostart/netbird.desktop"
-  ];
 
   nixpkgs.config.permittedInsecurePackages = [
     "firefox-esr-140-bin-unwrapped-140.17.0esr" # because of zotero
   ];
 
-  users.users."lwi" = {
+  users.users.${primaryUser} = {
     isNormalUser = true;
-    description = "lwi";
+    description = primaryUser;
     shell = pkgs.zsh;
     extraGroups = [
       "networkmanager"
@@ -34,12 +33,14 @@
     packages = with pkgs; [
       atuin
       antigravity-cli
+      ani-cli
       bitwarden-desktop
       codex
+      fastfetch
       grim
       librewolf
       mpv
-      obsidian
+      (obsidian.override { electron = electron-bin; })
       # python314Packages.jupyterlab
       slurp
       starship
@@ -68,44 +69,6 @@
           dbus-python
         ]
       ))
-    ];
-  };
-
-  fileSystems."/home/lwi/Documents/fhnw_mount/modules" = {
-    device = "//fs.edu.ds.fhnw.ch/data";
-    fsType = "cifs";
-
-    options = [
-      "x-systemd.automount"
-      "noauto"
-      "x-systemd.idle-timeout=60"
-      "x-systemd.device-timeout=5s"
-      "x-systemd.mount-timeout=5s"
-      "soft"
-      "uid=lwi"
-      "gid=users"
-      "credentials=/etc/fhnw-smb-credentials"
-      "iocharset=utf8"
-      "vers=3.0"
-    ];
-  };
-
-  fileSystems."/home/lwi/Documents/fhnw_mount/context" = {
-    device = "//fs.edu.ds.fhnw.ch/e_18_data11";
-    fsType = "cifs";
-
-    options = [
-      "x-systemd.automount"
-      "noauto"
-      "x-systemd.idle-timeout=60"
-      "x-systemd.device-timeout=5s"
-      "x-systemd.mount-timeout=5s"
-      "soft"
-      "uid=lwi"
-      "gid=users"
-      "credentials=/etc/fhnw-smb-credentials"
-      "iocharset=utf8"
-      "vers=3.0"
     ];
   };
 }
