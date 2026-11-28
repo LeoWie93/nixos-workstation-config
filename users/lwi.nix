@@ -35,10 +35,12 @@
       antigravity-cli
       ani-cli
       bitwarden-desktop
+      bruno
       codex
       fastfetch
       grim
       librewolf
+      ladybird
       mpv
       (obsidian.override { electron = electron-bin; })
       # python314Packages.jupyterlab
@@ -50,7 +52,6 @@
       typst
       vesktop
       vscode-fhs
-      yaak
       (pkgs.zathura.override { plugins = with pkgs.zathuraPkgs; [ zathura_pdf_mupdf ]; })
       zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
       zotero

@@ -14,7 +14,8 @@
     ../../networking/homelab-config.nix
     ../../networking/fhnw-cifs-share.nix
     ../../users/lwi.nix
-    ../../virtualisation/docker.nix
+    #../../virtualisation/docker.nix
+    ../../virtualisation/podman.nix
     ../../virtualisation/container.nix
     ../../devops_cloud/software.nix
   ];
